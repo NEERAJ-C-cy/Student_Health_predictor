@@ -357,6 +357,7 @@ input:invalid:not(:placeholder-shown):not(:focus) {
 }
 
 .state { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.state[hidden] { display: none; }
 
 /* gauge */
 .gauge { width: 100%; max-width: 260px; overflow: visible; margin-bottom: 8px; }
@@ -402,6 +403,16 @@ input:invalid:not(:placeholder-shown):not(:focus) {
   position: relative;
   margin-bottom: 22px;
 }
+.scan-line {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: #EAF3EE;
+  box-shadow: 0 0 8px rgba(234,243,238,0.8);
+  animation: scan 1.8s ease-in-out infinite alternate;
+}
 .pulse-ring::before, .pulse-ring::after {
   content: "";
   position: absolute;
@@ -414,6 +425,9 @@ input:invalid:not(:placeholder-shown):not(:focus) {
 @keyframes pulse-out {
   0% { transform: scale(0.6); opacity: 0.9; }
   100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes scan {
+  to { transform: translateY(62px); }
 }
 .loading-label {
   font-family: var(--font-display);
